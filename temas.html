@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temas nos três catecismos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 120%22%3E%3Cg fill=%22none%22 stroke=%22%23663300%22 stroke-linecap=%22butt%22%3E%3Cpath d=%22M22 34 L78 92 M78 34 L22 92%22 stroke-width=%229%22/%3E%3Cpath d=%22M50 8 L50 100%22 stroke-width=%2210%22/%3E%3Cpath d=%22M50 10 C 84 2 86 48 52 50 L48 50%22 stroke-width=%229%22/%3E%3C/g%3E%3Ctext x=%224%22 y=%22114%22 font-family=%22Times New Roman, serif%22 font-size=%2226%22 fill=%22%23663300%22%3EA%3C/text%3E%3Ctext x=%2274%22 y=%22114%22 font-family=%22Times New Roman, serif%22 font-size=%2226%22 fill=%22%23663300%22%3E%26%23937;%3C/text%3E%3C/svg%3E">
+<style>
+  body[data-tema="claro"] {
+    --fundo:#e9e2d0; --texto:#111; --marrom:#663300; --linha:#8a6a3d;
+    --cab:#dcd0b4; --campo:#f6f0e0; --botao:#d6c39a;
+  }
+  body[data-tema="escuro"] {
+    --fundo:#2a2318; --texto:#e8dcc4; --marrom:#e8b97c; --linha:#9a7b4f;
+    --cab:#3a2f20; --campo:#302819; --botao:#4a3c26;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin:0; background:var(--fundo); color:var(--texto);
+    font-family: "Times New Roman", Times, serif; font-size:1.0625rem; line-height:1.55;
+  }
+  .topo {
+    background:var(--cab); border-bottom:1px solid var(--linha);
+    padding:10px 16px; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+    position:sticky; top:0; z-index:2;
+  }
+  #busca {
+    flex:1; min-width:180px; font-family:inherit; font-size:1rem; padding:7px 10px;
+    border:1px solid var(--linha); background:var(--campo); color:var(--texto); border-radius:3px;
+  }
+  .botao-seta {
+    font-family:inherit; font-size:.95rem; font-weight:bold; color:var(--marrom);
+    background:var(--botao); border:1px solid var(--linha); border-radius:4px;
+    padding:6px 12px; cursor:pointer; margin:4px 0 10px;
+  }
+  main, #detalhe { max-width:760px; margin:0 auto; padding:8px 18px 40px; }
+  h1.titulo-site {
+    color:var(--marrom); text-transform:uppercase; text-align:center;
+    font-size:1.7rem; margin:22px 0 18px; font-weight:bold;
+  }
+  .parte {
+    color:var(--marrom); text-transform:uppercase; text-align:center; font-weight:bold;
+    text-decoration:underline; font-size:1.15rem; margin:26px 0 2px;
+  }
+  .intervalo { text-align:center; color:var(--marrom); font-weight:bold; margin-bottom:12px; }
+  .linha { margin:9px 0 9px 18px; }
+  .link { color:var(--marrom); text-decoration:underline; cursor:pointer; font-weight:normal; }
+  .link:hover { opacity:.8; }
+  .vazio { text-align:center; margin-top:40px; color:var(--texto); }
+  .mais { display:block; margin:14px auto; }
+  #detalhe .cab { font-style:italic; text-align:center; color:var(--marrom); margin-bottom:8px; }
+  #d-titulo {
+    color:var(--marrom); text-transform:uppercase; text-align:center;
+    font-size:1.3rem; margin:14px 0 18px; font-weight:bold; text-decoration:underline;
+  }
+  #d-texto { text-align:justify; font-size:1.1rem; line-height:1.75; white-space:pre-wrap; }
+  #d-ref { font-style:italic; color:var(--marrom); margin-top:18px; }
+  .obs { border-top:1px solid var(--linha); padding:8px 0 0; margin-top:22px; font-size:.68rem; line-height:1.4; color:color-mix(in srgb,var(--texto) 78%,var(--fundo)); }
+  .ajuste { display:flex; gap:6px; }
+  .ajuste .botao-seta { margin:0; font-size:1rem; padding:6px 12px; }
+  .clicavel { cursor:pointer; }
+  .clicavel:hover { text-decoration:none; }
+  .simbolo { text-align:center; color:var(--marrom); margin:18px 0 0; }
+  .simbolo svg { display:inline-block; }
+  footer { text-align:center; font-size:.68rem; line-height:1.4; color:color-mix(in srgb,var(--texto) 72%,var(--fundo)); padding:0 16px 26px; }
+
+  [hidden]{display:none!important}
+  main h2{color:var(--marrom);font-size:1.45rem;text-align:center;margin:12px 0 6px;line-height:1.25}
+  .sub{text-align:center;font-style:italic;margin:0 0 18px}
+  .grupo{color:var(--marrom);font-size:1.1rem;font-weight:bold;border-bottom:1px solid var(--linha);margin:26px 0 4px;padding-bottom:4px}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;font:inherit;text-align:left;color:var(--texto);background:none;border:0;border-bottom:1px solid color-mix(in srgb,var(--linha) 35%,transparent);padding:12px 4px;min-height:44px;cursor:pointer}
+  .selo{flex:none;font-size:.82rem;color:var(--marrom);border:1px solid var(--linha);border-radius:4px;padding:1px 8px}
+  .selo.m{background:var(--marrom);color:var(--fundo);border-color:var(--marrom)}
+  .centro{text-align:center;margin:0 0 14px}
+  .tres{display:grid;gap:10px;margin:14px 0}
+  .bloco{background:var(--campo);border:1px solid var(--linha);border-radius:6px;padding:12px 14px}
+  .bloco.atual{border-width:2px;border-color:var(--marrom)}
+  .bloco h3,.nota h3{margin:0 0 4px;color:var(--marrom);font-size:1.05rem}
+  .bloco p,.nota p{margin:0}
+  .refs{margin-top:6px!important;font-size:.92rem;color:var(--marrom)}
+  .nota{margin:16px 0}
+  .aviso{font-size:.95rem;font-style:italic;border-top:1px solid var(--linha);padding-top:10px}
+  details{border:1px solid var(--linha);border-radius:6px;margin:8px 0;background:var(--campo)}
+  summary{cursor:pointer;padding:12px 14px;color:var(--marrom);font-weight:bold}
+  details>div{padding:0 14px 12px}
+  .par{margin:0 0 16px;white-space:pre-wrap;line-height:1.7}
+  .par b{color:var(--marrom);display:block}
+  .cont{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0}
+  .cont button{font:inherit;font-size:.95rem;color:var(--marrom);background:var(--botao);border:1px solid var(--linha);border-radius:4px;padding:8px 4px;cursor:pointer;min-height:44px}
+  .res summary{font-weight:normal;color:var(--texto)}
+  .res summary b{color:var(--marrom)}
+  mark{background:var(--botao);color:inherit;padding:0 2px;border-radius:2px}
+  .cat h3{color:var(--marrom);border-bottom:1px solid var(--linha);padding-bottom:4px;margin:24px 0 8px;scroll-margin-top:130px}
+  button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--marrom);outline-offset:2px}
+  @media(min-width:720px){.tres{grid-template-columns:repeat(3,1fr)}main{max-width:900px}}
+</style>
+</head>
+<body data-tema="claro">
+<header class="topo">
+  <a href="index.html" class="botao-seta" style="text-decoration:none;margin:0">← Menu principal</a>
+  <input id="busca" type="search" placeholder="Busque nos três: usura, guerra..." aria-label="Buscar nos três catecismos" autocomplete="off">
+  <div class="ajuste">
+    <button id="menos" class="botao-seta" type="button" aria-label="Diminuir o tamanho da letra">A&minus;</button>
+    <button id="mais" class="botao-seta" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
+  </div>
+  <button id="tema" class="botao-seta" type="button">☾ Escuro</button>
+</header>
+<main id="tela" aria-live="polite"></main>
+<footer>Uso pessoal. As comparações são resumos de estudo, sem aprovação da Igreja. Vale o texto de cada catecismo, e o ensino atual é o do Catecismo da Igreja Católica. Trento e São Pio X em traduções não oficiais.</footer>
+<script>
+const TEMAS=[{"g": "Vida humana", "t": "Pena de morte", "p": "pena capital execução criminosos condenação à morte", "s": "Mudança", "c": [["Lícita à autoridade civil, que pune os culpados e protege os inocentes por um processo legal.", [742]], ["Lícita por ordem da autoridade suprema, em castigo de algum crime.", [413]], ["É inadmissível, porque atenta contra a inviolabilidade e a dignidade da pessoa. A Igreja se empenha pela sua abolição.", [2266, 2267]]], "i": "A autoridade tem o direito e o dever de punir o crime e de proteger os inocentes.", "m": "Trento e São Pio X admitiam a pena de morte. O Catecismo atual reconhece esse passado e a declara inadmissível: a dignidade não se perde com o crime, e há meios de detenção que protegem a sociedade.", "n": "O § 2267 tem a redação nova, de 2018."}, {"g": "Vida humana", "t": "Guerra justa", "p": "guerra paz soldado militar armas exército", "s": "Aprofundamento", "c": [["O soldado não peca ao matar o inimigo numa guerra justa, se age sem ambição nem crueldade.", [743]], ["É lícito tirar a vida no combate em guerra justa.", [413]], ["Todos devem trabalhar para evitar a guerra. A defesa armada só é legítima sob condições rigorosas, todas ao mesmo tempo.", [2308, 2309, 2310]]], "i": "Pode haver defesa armada legítima, e quem serve a pátria com retidão não comete homicídio.", "m": "Os antigos só mencionam a guerra justa. O atual enumera as condições e adverte sobre o poder das armas modernas.", "n": ""}, {"g": "Vida humana", "t": "Legítima defesa", "p": "defesa própria agressor agressão", "s": "Aprofundamento", "c": [["Não viola o mandamento quem mata em legítima defesa, depois de usar todos os meios para evitar a morte.", [745]], ["É lícita quando necessária, no momento de uma injusta agressão contra a vida.", [413]], ["É lícita com moderação, e pode ser até um dever grave para quem responde pela vida de outros.", [2263, 2264, 2265]]], "i": "Defender a própria vida, sem violência além da necessária, não é homicídio.", "m": "O atual explica melhor a medida da defesa e acrescenta o dever de proteger os outros.", "n": ""}, {"g": "Vida humana", "t": "Aborto", "p": "gravidez nascituro embrião feto", "s": "Continuidade", "c": [["Provocar o aborto com medicamentos é crime gravíssimo, comparado ao homicídio. Ferir uma mulher grávida também traz culpa.", [607, 744]], ["É homicídio e está entre os pecados que bradam ao céu.", [411, 963]], ["A vida deve ser protegida desde a concepção. O aborto provocado é gravemente contrário à lei moral, e quem o procura incorre em excomunhão.", [2270, 2271, 2272]]], "i": "A condenação do aborto provocado. O próprio Catecismo atual diz que essa doutrina não mudou.", "m": "O atual fala dos direitos da pessoa desde a concepção e lembra que a pena não quer restringir a misericórdia.", "n": "No São Pio X, as menções ao aborto nos n. 411 e 963 parecem acréscimos desta edição."}, {"g": "Vida humana", "t": "Eutanásia", "p": "doentes moribundos morte assistida sofrimento", "s": "Aprofundamento", "c": [["Não trata do assunto pelo nome. Proíbe causar a morte de alguém por qualquer meio, também por conselho ou ajuda.", [746]], ["Não trata do assunto pelo nome. Ensina que só Deus tem direito sobre a vida do homem.", [412]], ["A eutanásia direta é moralmente inaceitável, quaisquer que sejam os motivos e os meios.", [2277]]], "i": "Não se pode tirar a vida do inocente, nem para acabar com o sofrimento.", "m": "O nome e a explicação do tema só aparecem no Catecismo atual.", "n": ""}, {"g": "Vida humana", "t": "Suicídio", "p": "matar-se tirar a própria vida", "s": "Aprofundamento", "c": [["Proibido: ninguém tem sobre a própria vida o poder de se dar a morte.", [746]], ["Proibido: o homem não é senhor da sua vida. A Igreja negava ao suicida a sepultura eclesiástica.", [417]], ["Gravemente contrário ao amor de Deus, de si e do próximo. Mas a perturbação psíquica e a angústia podem diminuir a culpa, e não se deve desesperar da salvação dessas pessoas.", [2280, 2281, 2282, 2283]]], "i": "A vida é de Deus: somos administradores dela, e não donos.", "m": "O atual considera o sofrimento de quem chega a esse ponto e afirma que a Igreja reza por essas pessoas. Já não fala em negar a sepultura.", "n": "Se tu ou alguém perto de ti estiver em sofrimento, procura ajuda agora. No Brasil, o CVV atende de graça pelo telefone 188, a qualquer hora."}, {"g": "Igreja e outras religiões", "t": "Salvação fora da Igreja", "p": "extra ecclesiam salvar-se arca de Noé infiéis", "s": "Aprofundamento", "c": [["A Igreja é como a arca de Noé: quem entra nela pelo Batismo se salva, e quem está fora perece pelos próprios crimes.", [155, 163]], ["Fora da Igreja ninguém se salva. Mas quem está fora sem culpa, busca a verdade e cumpre a vontade de Deus está unido à alma da Igreja.", [168, 170]], ["Toda a salvação vem de Cristo pela Igreja. Quem ignora o Evangelho sem culpa e busca a Deus com coração sincero pode salvar-se.", [846, 847, 848]]], "i": "A Igreja é necessária à salvação, e quem a recusa sabendo disso não pode salvar-se.", "m": "Trento não trata, nesses trechos, de quem está fora sem culpa. São Pio X já trata, e o atual desenvolve esse ensino.", "n": ""}, {"g": "Igreja e outras religiões", "t": "Protestantes e ortodoxos", "p": "ecumenismo hereges cismáticos cristãos separados irmãos protestante heresia cisma", "s": "Mudança", "c": [["Hereges e cismáticos estão fora da Igreja, como desertores de um exército, mas seguem sujeitos à sua jurisdição.", [155]], ["Quem não reconhece o Papa não pertence à Igreja de Jesus Cristo. Os protestantes são contados entre os hereges.", [153, 227, 229]], ["Quem nasce hoje nessas comunidades não tem culpa da divisão. São irmãos no Senhor, em comunhão imperfeita com a Igreja.", [817, 818, 819, 838]]], "i": "A Igreja de Cristo é uma só, e a divisão é contrária à vontade dele.", "m": "O tom e o modo de ver mudaram: em vez de só apontar a separação, o atual reconhece o que há em comum, admite culpas dos dois lados e pede oração pela unidade.", "n": ""}, {"g": "Igreja e outras religiões", "t": "Judeus e a morte de Jesus", "p": "judeu judaísmo Paixão Pilatos crucificação culpa", "s": "Aprofundamento", "c": [["Os pecados de todos levaram Cristo à cruz, e a nossa culpa parece maior que a dos judeus, porque dizemos conhecê-lo.", [82]], ["Pilatos condenou Jesus, cedendo às ameaças dos judeus. Jesus se entregou por vontade própria.", [99, 100]], ["Não se pode culpar os judeus daquele tempo em conjunto, nem os de hoje. Eles não são rejeitados nem malditos por Deus.", [597, 598, 839]]], "i": "Cristo morreu pelos pecados de todos, e os cristãos que pecam têm grave responsabilidade. O § 598 cita o próprio Catecismo de Trento.", "m": "O atual rejeita expressamente a acusação coletiva contra os judeus e destaca o laço da Igreja com esse povo.", "n": ""}, {"g": "Igreja e outras religiões", "t": "Liberdade religiosa", "p": "consciência outras religiões muçulmanos coação", "s": "Mudança", "c": [["Não reconhece esse direito. Diz que hereges e cismáticos podem ser chamados aos tribunais da Igreja e punidos.", [155]], ["Não trata do assunto como direito. Coloca a heresia entre os pecados contra o primeiro mandamento.", [357]], ["Ninguém deve ser forçado a agir contra a consciência, nem impedido de segui-la, dentro de justos limites. É um direito civil da pessoa.", [2104, 2105, 2106, 2107, 2108, 2109]]], "i": "Todos têm o dever de buscar a verdade e de abraçá-la. O atual diz que essa liberdade não é um direito ao erro.", "m": "O direito a não ser coagido pelo poder público em matéria religiosa só aparece no Catecismo atual, que segue o Concílio Vaticano II.", "n": ""}, {"g": "Igreja e outras religiões", "t": "O Papa e a infalibilidade", "p": "papa pontífice infalível primado Pedro Roma magistério", "s": "Aprofundamento", "c": [["O Papa é sucessor de Pedro, Vigário de Cristo e cabeça visível da Igreja. A Igreja não pode errar na fé nem nos costumes.", [159, 162, 583]], ["O Papa é infalível quando define, como Pastor de todos os cristãos, uma doutrina de fé ou de costumes para toda a Igreja.", [191, 196, 198, 201]], ["Repete essa infalibilidade e lembra que ela também está no corpo dos bispos unido ao Papa, sobretudo num concílio.", [882, 891]]], "i": "O Papa é o sucessor de São Pedro e tem autoridade sobre toda a Igreja.", "m": "O Concílio Vaticano I definiu a infalibilidade em 1870, depois de Trento. O atual a apresenta junto com o papel dos bispos.", "n": ""}, {"g": "Igreja e outras religiões", "t": "Leitura da Bíblia", "p": "bíblia sagrada escritura palavra de Deus tradução", "s": "Mudança", "c": [["A doutrina está na Escritura e na Tradição, e o pastor deve estudar as duas dia e noite.", [6]], ["Não é necessária a todos, mas é útil e recomendada, em tradução aprovada e com notas. As Bíblias protestantes devem ser rejeitadas.", [879, 880, 881, 883, 884]], ["A Igreja exorta com insistência todos os fiéis à leitura frequente: ignorar as Escrituras é ignorar Cristo.", [133, 141]]], "i": "A Escritura é Palavra de Deus e se lê com a Igreja.", "m": "A leitura passou de recomendada, com muitas cautelas, a pedida com insistência a todos os fiéis.", "n": ""}, {"g": "Igreja e outras religiões", "t": "Imagens sagradas", "p": "imagem santos ícones estátuas idolatria relíquias", "s": "Continuidade", "c": [["Só é proibido adorar imagens como deuses. Honrar as de Cristo, da Virgem e dos Santos é prática santa.", [655, 658, 659]], ["Podem ser honradas, porque a honra vai à pessoa representada.", [360, 369]], ["É veneração respeitosa, e não adoração. A honra prestada à imagem se dirige ao modelo original.", [2131, 2132]]], "i": "O mesmo ensino nos três: veneração não é adoração.", "m": "Quase nada. O atual acrescenta que a Encarnação do Filho de Deus fundamenta o uso das imagens.", "n": ""}, {"g": "Sacramentos e preceitos", "t": "Crianças que morrem sem Batismo", "p": "limbo bebê batizar batismo recém-nascido", "s": "Mudança", "c": [["As crianças não têm outro meio de salvação senão o Batismo, e adiá-lo sem necessidade é pecado grave.", [280, 281, 283]], ["Não podem salvar-se sem o Batismo. Os pais que o negligenciam pecam gravemente.", [560, 561]], ["A Igreja as confia à misericórdia de Deus e espera que haja para elas um caminho de salvação.", [1250, 1257, 1261]]], "i": "O Batismo é necessário, e as crianças devem recebê-lo logo.", "m": "Os antigos diziam que não havia salvação para elas sem o Batismo. O atual fala de esperança na misericórdia de Deus.", "n": "Nestes textos, a palavra “Limbo” só aparece no São Pio X (n. 114 e 115), e ali é o lugar dos justos que esperavam Cristo, e não o das crianças."}, {"g": "Sacramentos e preceitos", "t": "A Missa como sacrifício", "p": "missa eucaristia cruz altar santa ceia", "s": "Continuidade", "c": [["É o mesmo sacrifício da cruz, oferecido sem derramamento de sangue. Aproveita aos vivos e aos mortos.", [437, 438, 439]], ["É substancialmente o mesmo sacrifício da cruz, oferecido para adorar, agradecer, reparar e pedir.", [652, 653, 654, 657]], ["O sacrifício de Cristo e o da Eucaristia são um único sacrifício. A Missa é também banquete da comunhão.", [1367, 1371, 1382]]], "i": "O ensino central é o mesmo: uma só vítima e um só sacerdote, que é Cristo. O § 1367 cita o Concílio de Trento.", "m": "O atual insiste mais na ligação entre o sacrifício e o banquete da comunhão.", "n": ""}, {"g": "Sacramentos e preceitos", "t": "Comunhão frequente", "p": "comungar comunhão diária eucaristia páscoa hóstia", "s": "Continuidade", "c": [["Uma vez por ano é o mínimo. Convém comungar mais vezes e viver de modo a poder comungar todos os dias.", [421, 422, 423]], ["É coisa ótima comungar com frequência, e até todos os dias, com as devidas disposições.", [647, 648]], ["Obriga ao menos uma vez por ano e recomenda vivamente aos domingos, ou mesmo todos os dias.", [1385, 1389]]], "i": "O mínimo anual, o convite à comunhão frequente e a necessidade de boa preparação.", "m": "Pouca coisa. Trento não fixa uma regra de frequência, e os seguintes recomendam com mais clareza.", "n": ""}, {"g": "Sacramentos e preceitos", "t": "Comunhão sob as duas espécies", "p": "pão e vinho cálice sangue duas espécies", "s": "Mudança", "c": [["Proibida a quem não celebra, sem autorização da Igreja. Cristo está inteiro em cada espécie.", [391, 425, 426]], ["Cristo está inteiro em cada uma das espécies.", [655]], ["Basta a espécie do pão para receber todo o fruto, mas o sinal é mais pleno sob as duas.", [1390]]], "i": "Cristo está todo e inteiro em cada espécie, e quem comunga só com o pão não perde nada.", "m": "Mudou a disciplina: o que Trento proibia sem autorização, o atual apresenta como forma mais plena do sinal.", "n": ""}, {"g": "Sacramentos e preceitos", "t": "Jejum antes da comunhão", "p": "jejum eucarístico meia-noite uma hora", "s": "Mudança", "c": [["Sem comer nem beber nada, ao menos desde a meia-noite.", [419]], ["Uma hora antes da comunhão. A água não quebra o jejum.", [626, 631, 633]], ["Observar o jejum prescrito pela Igreja.", [1387]]], "i": "Preparar também o corpo, por respeito ao Sacramento.", "m": "Mudou o tempo do jejum, que é uma norma da Igreja, e não uma doutrina.", "n": "O São Pio X é de 1905, mas esta edição foi atualizada: a regra de uma hora é posterior a ele."}, {"g": "Sacramentos e preceitos", "t": "Confissão", "p": "penitência reconciliação confessar pecados sacerdote absolvição", "s": "Continuidade", "c": [["É necessária para quem cometeu pecado mortal. Deve ser íntegra, sincera e frequente.", [482, 486, 491, 496]], ["Obriga ao menos uma vez por ano, desde o uso da razão. Confessar com frequência é muito útil.", [483, 486, 683]], ["É parte essencial do sacramento e obriga ao menos uma vez por ano para os pecados graves. A confissão dos veniais é recomendada.", [1424, 1456, 1457, 1458]]], "i": "A acusação dos pecados mortais ao sacerdote e o conselho de confessar com frequência.", "m": "O atual usa também o nome “Reconciliação” e destaca o encontro com a misericórdia.", "n": ""}, {"g": "Sacramentos e preceitos", "t": "Unção dos Enfermos", "p": "extrema-unção extrema unção doente enfermo", "s": "Aprofundamento", "c": [["Só para enfermos em perigo de morte. É pecado gravíssimo adiá-la até perder a esperança de cura.", [543, 544, 549]], ["Para enfermos em perigo de vida, de preferência ainda conscientes.", [805, 806, 807, 808]], ["Não é só para quem está prestes a morrer. Vale desde que a doença ou a velhice começa a trazer perigo, e pode ser repetida.", [1513, 1514, 1515, 1532]]], "i": "Os três pedem que não se espere o último momento, e ensinam que ela perdoa pecados, fortalece e pode dar saúde ao corpo.", "m": "Mudaram o nome e o rito, e a unção ficou mais aberta: inclui os idosos e quem vai passar por cirurgia importante.", "n": ""}, {"g": "Sacramentos e preceitos", "t": "Domingo e descanso", "p": "domingo sábado missa dominical trabalho festas de guarda", "s": "Continuidade", "c": [["Os Apóstolos passaram a celebração do sábado para o domingo, dia da Ressurreição. As obras servis são proibidas.", [698, 707, 711, 712]], ["Obriga à Missa e proíbe os trabalhos servis. Trabalhar em dia santo é pecado mortal, salvo por pouco tempo.", [390, 391, 393, 394, 395, 475]], ["Obriga à Missa e ao descanso. Necessidades da família ou grande utilidade social são motivos legítimos para trabalhar.", [2175, 2180, 2181, 2185, 2187]]], "i": "O domingo é o dia do Senhor, com Missa e descanso.", "m": "O atual já não distingue o trabalho manual do intelectual e pede respeito ao descanso dos outros.", "n": ""}, {"g": "Família", "t": "Divórcio", "p": "separação indissolúvel recasados segunda união nulidade casamento matrimônio", "s": "Aprofundamento", "c": [["Nenhum divórcio rompe o vínculo: só a morte. Quem se separa por justa causa não pode casar de novo.", [605, 615, 616]], ["O vínculo só se quebra com a morte, e a autoridade civil não pode dissolvê-lo.", [829, 847]], ["O matrimônio consumado entre batizados não pode ser dissolvido. Quem vive em nova união não pode comungar enquanto durar a situação, mas não está separado da Igreja.", [1640, 1649, 1650, 1651, 2382, 2383, 2384, 2386]]], "i": "O matrimônio é indissolúvel. A separação é possível, mas não dá direito a novo casamento.", "m": "O atual tolera o divórcio civil para proteger direitos, distingue a vítima do culpado e pede acolhida a quem vive em nova união.", "n": "Depois deste texto, o Papa Francisco publicou a exortação Amoris laetitia (2016), que trata do acompanhamento desses casais. Fala com o teu padre."}, {"g": "Família", "t": "Fins do matrimônio", "p": "casamento filhos prole amor conjugal motivos para casar", "s": "Aprofundamento", "c": [["A ajuda mútua, os filhos criados na fé e o remédio contra a luxúria.", [607, 617]], ["Fazer a vontade de Deus, buscar a salvação da alma e educar cristãmente os filhos.", [826, 836]], ["O bem dos esposos e a transmissão da vida, dois fins que não se separam.", [1601, 1652, 1660, 2363]]], "i": "O amor e a ajuda mútua, a abertura aos filhos e a sua educação na fé.", "m": "O atual dá mais lugar ao amor entre os esposos e o une à geração dos filhos.", "n": ""}, {"g": "Família", "t": "Controle da natalidade", "p": "anticoncepcional contracepção pílula métodos naturais filhos preservativo", "s": "Aprofundamento", "c": [["Impedir a concepção com medicamentos é crime gravíssimo, comparado a conspirar para um homicídio.", [607]], ["Não trata do assunto de modo direto. Pede que os esposos vivam cristãmente em tudo.", [838]], ["Impedir a geração dos filhos por meios artificiais é intrinsecamente mau. A continência periódica, nos dias inférteis, é aceita.", [2366, 2368, 2370]]], "i": "A rejeição dos meios que impedem a concepção.", "m": "O atual já não a compara ao homicídio, explica as razões e admite espaçar os nascimentos por motivos justos, com os métodos naturais.", "n": ""}, {"g": "Família", "t": "Marido e mulher", "p": "esposa esposo obediência igualdade dignidade da mulher", "s": "Mudança", "c": [["O marido trata a mulher com honra, como companheira, e governa a família. A mulher lhe obedece no que não for contra a fé.", [621, 622]], ["Devem guardar fidelidade, amar-se com paciência e viver em paz.", [838]], ["Têm igual dignidade, são feitos um para o outro e se submetem um ao outro no temor de Cristo.", [1605, 1642, 2333, 2334]]], "i": "O amor, a honra e a fidelidade que um deve ao outro.", "m": "Trento punha o mando no marido e a obediência na mulher. O atual fala de igual dignidade e de entrega mútua.", "n": ""}, {"g": "Sociedade", "t": "Usura e juros", "p": "juro empréstimo dinheiro banco agiota", "s": "Mudança", "c": [["Tudo o que se recebe além do valor emprestado é usura, crime gravíssimo.", [793]], ["É cobrar juro ilícito, sem título legítimo, abusando da necessidade ou da ignorância do outro.", [441]], ["Condena as práticas usurárias que causam fome e morte e os sistemas financeiros abusivos.", [2269, 2438, 2449]]], "i": "É pecado grave explorar no dinheiro a necessidade do próximo.", "m": "Trento condenava qualquer juro. São Pio X já fala em juro ilícito e sem título legítimo, e o atual mira o abuso e a exploração.", "n": ""}, {"g": "Sociedade", "t": "Salário justo", "p": "trabalho operário trabalhador patrão pagamento", "s": "Aprofundamento", "c": [["Não pagar o trabalhador é roubo. O operário que não trabalha direito também peca.", [792, 793]], ["Manda pagar o justo salário. Negá-lo é um dos pecados que bradam ao céu.", [445, 963]], ["O salário deve garantir vida digna ao trabalhador e aos seus. O acordo entre as partes não basta para torná-lo justo.", [1867, 2427, 2434]]], "i": "Reter o salário é pecado grave e brada ao céu.", "m": "O atual explica como se mede o salário justo, com a linguagem da doutrina social.", "n": ""}, {"g": "Sociedade", "t": "Obediência às leis", "p": "autoridade governo Estado política lei injusta governantes", "s": "Continuidade", "c": [["Honrar os governantes, mesmo maus, pela autoridade que têm. Ordens más ou injustas não devem ser obedecidas.", [730]], ["A autoridade vem de Deus. Respeitam-se todas as leis que não sejam contra a Lei de Deus.", [407, 408, 409, 410]], ["Colaborar para o bem comum. A consciência obriga a recusar leis contrárias à moral, aos direitos da pessoa ou ao Evangelho.", [2238, 2239, 2242]]], "i": "Obedecer à autoridade legítima, menos quando manda algo contra a lei de Deus.", "m": "O atual acrescenta o direito, e às vezes o dever, de reclamar com justiça.", "n": ""}, {"g": "Sociedade", "t": "Escravidão", "p": "escravo servo servidão tráfico de pessoas", "s": "Mudança", "c": [["Trata a escravidão como fato do seu tempo: proíbe escravizar um homem livre, mas também roubar ou cobiçar o escravo de outro.", [788, 851]], ["Não trata do assunto. A palavra só aparece no sentido da escravidão do pecado.", []], ["Proíbe escravizar, comprar, vender ou trocar pessoas, por qualquer motivo. É pecado contra a dignidade humana.", [2414]]], "i": "Escravizar uma pessoa livre é pecado grave.", "m": "Trento não condenava a escravidão já existente. O atual a proíbe sem exceção.", "n": ""}, {"g": "Vida depois da morte", "t": "Purgatório", "p": "almas purificação sufrágio finados missa pelos mortos", "s": "Continuidade", "c": [["Fogo em que as almas dos justos se purificam por um tempo. A Missa e as orações as ajudam.", [92, 439, 894]], ["Ali se satisfaz a justiça de Deus. Orações, esmolas, indulgências e sobretudo a Missa aliviam essas almas.", [787, 788]], ["É a purificação final de quem morre na graça de Deus, já seguro da salvação. A Igreja reza por eles, sobretudo na Missa.", [1030, 1031, 1032]]], "i": "O Purgatório existe, é passageiro, e podemos ajudar as almas que lá estão.", "m": "Trento o chama de lugar e de fogo. O atual prefere falar em purificação, distinta do castigo dos condenados.", "n": ""}, {"g": "Vida depois da morte", "t": "Indulgências", "p": "indulgência plenária parcial pena temporal tesouro da Igreja", "s": "Continuidade", "c": [["Este Catecismo não traz uma explicação das indulgências. A palavra só aparece com outro sentido.", []], ["Perdoam a pena temporal dos pecados já perdoados. Podem ser plenárias ou parciais.", [793, 795, 797, 798, 802, 803]], ["Repete o mesmo ensino: a pena temporal é perdoada pela Igreja, com o tesouro de Cristo e dos santos.", [1471, 1478, 1479]]], "i": "A definição, os dois tipos e a possibilidade de aplicá-las aos defuntos.", "m": "O atual insiste que a indulgência também quer mover à piedade, à penitência e à caridade.", "n": ""}, {"g": "Vida depois da morte", "t": "Inferno", "p": "condenação eterna condenados fogo eterno demônio", "s": "Continuidade", "c": [["Cárcere em que os condenados sofrem com os demônios, no fogo eterno.", [92]], ["Privação da vista de Deus para sempre e tormentos eternos, em grau conforme as culpas.", [248, 249, 250]], ["Existe e é eterno. A pena principal é a separação de Deus. Ninguém é predestinado ao inferno.", [1033, 1034, 1035, 1036, 1037]]], "i": "O inferno existe, é eterno, e nele cai quem morre em pecado mortal sem arrependimento.", "m": "O atual destaca a separação de Deus, a liberdade de quem o recusa e o chamado à conversão.", "n": ""}];
+const CATS=[
+  {k:'trento',a:'trento.html',n:'Concílio de Trento',d:'1566',s:'§ '},
+  {k:'piox',a:'piox.html',n:'São Pio X',d:'1905',s:'n. '},
+  {k:'cic',a:'cic.html',n:'Catecismo atual',d:'ensino em vigor',s:'§ '}];
+const SELO={'Continuidade':'O ensino é o mesmo nos três.','Aprofundamento':'A base é a mesma, e o ensino foi desenvolvido.','Mudança':'O atual difere dos antigos no ensino, na disciplina ou no modo de falar.'};
+const $=i=>document.getElementById(i),tela=$('tela');
+// Sem acentos, e com a grafia de Portugal igualada à do Brasil: Baptismo = batismo, acto = ato.
+const norm=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/([aeiou])[cp](?=[ct])/g,'$1');
+const BASE={};
+const carga=Promise.all(CATS.map(async c=>{
+  const h=await(await fetch(c.a)).text(),m='const ITENS = ',i=h.indexOf(m)+m.length,f=h.indexOf('}];',i)+2;
+  BASE[c.k]=JSON.parse(h.slice(i,f)).map(x=>({n:x.numero,p:x.pergunta||'',s:x.secao||'',x:x.resposta_oficial||'',o:x.observacao||'',b:norm((x.pergunta||'')+' \n '+(x.resposta_oficial||''))}));
+}));
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function botao(c,x,f){const b=el('button',c,x);b.type='button';b.onclick=f;return b}
+function limpa(){tela.textContent=''}
+function falha(){return el('p','aviso','Não consegui abrir os textos dos catecismos. Abre o app uma vez com internet e tenta de novo.')}
+function item(t){
+  const b=botao('item',undefined,()=>vai(t));b.append(el('span','',t.t),el('span','selo'+(t.s==='Mudança'?' m':''),t.s));return b}
+function vai(t){location.hash='tema='+encodeURIComponent(t.t)}
+let rol=0;
+function inicio(){
+  limpa();tela.append(el('h2','','Temas nos três catecismos'),el('p','sub','Escolhe um tema ou busca uma palavra nos três ao mesmo tempo.'));
+  let g='';TEMAS.forEach(t=>{if(t.g!==g){g=t.g;tela.append(el('h3','grupo',g))}tela.append(item(t))});
+  scrollTo(0,rol);
+}
+function paragrafo(c,x){
+  const d=el('p','par');d.append(el('b','',c.s+x.n+(x.p?' '+x.p:'')),document.createTextNode(x.x.replace(/^## /gm,'')));return d}
+function tema(t){
+  limpa();
+  tela.append(botao('botao-seta','◄ Todos os temas',()=>{location.hash=''}),el('h2','',t.t));
+  const p=el('p','centro');p.append(el('span','selo'+(t.s==='Mudança'?' m':''),t.s),document.createTextNode(' '+SELO[t.s]));tela.append(p);
+  const g=el('div','tres');
+  CATS.forEach((c,i)=>{const b=el('section','bloco'+(i===2?' atual':''));b.append(el('h3','',c.n+' ('+c.d+')'),el('p','',t.c[i][0]));
+    if(t.c[i][1].length)b.append(el('p','refs',c.s+t.c[i][1].join(', ')));g.append(b)});
+  tela.append(g);
+  [['O que permanece',t.i],['O que mudou ou se aprofundou',t.m]].forEach(([a,b])=>{const n=el('section','nota');n.append(el('h3','',a),el('p','',b));tela.append(n)});
+  if(t.n)tela.append(el('p','aviso',t.n));
+  tela.append(el('h3','grupo','Textos completos'));
+  const area=el('div');tela.append(area);
+  carga.then(()=>CATS.forEach((c,i)=>{
+    if(!t.c[i][1].length)return;
+    const d=el('details'),v=el('div');d.append(el('summary','',c.n+': '+c.s+t.c[i][1].join(', ')),v);
+    t.c[i][1].forEach(n=>{const x=BASE[c.k].find(y=>y.n===n);if(x)v.append(paragrafo(c,x))});area.append(d)
+  })).catch(()=>area.append(falha()));
+  scrollTo(0,0);
+}
+const VAZIAS=new Set('a o e as os de da do das dos em no na nos nas um uma que se com por para ao aos'.split(' '));
+const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function trecho(x,rx){
+  const w=x.split(/\s+/),k=w.map(y=>rx.some(r=>r.test(norm(y)))),i=Math.max(0,k.indexOf(true)),a=Math.max(0,i-10),z=Math.min(w.length,i+22),f=document.createDocumentFragment();
+  if(a)f.append('… ');
+  for(let j=a;j<z;j++){f.append(k[j]?el('mark','',w[j]):w[j],' ')}
+  if(z<w.length)f.append('…');return f}
+let vez=0;
+function busca(q){
+  const eu=++vez,frase=norm(q).replace(/[^a-z0-9]+/g,' ').trim(),ts=frase.split(/\s+/).filter(x=>x&&!VAZIAS.has(x));
+  if(!ts.length)return inicio();
+  const rx=ts.map(t=>new RegExp('(^|[^a-z0-9])'+esc(t))),rf=new RegExp('(^|[^a-z0-9])'+esc(frase));
+  limpa();
+  const num=/^\d+$/.test(frase);
+  const tt=num?[]:TEMAS.filter(t=>{const a=norm(t.t+' '+t.p);return rx.every(r=>r.test(a))});
+  tela.append(el('h2','','Busca: '+q));
+  if(tt.length){tela.append(el('h3','grupo','Comparação pronta'));tt.forEach(t=>tela.append(item(t)))}
+  const area=el('div');area.append(el('p','sub','Buscando nos três catecismos...'));tela.append(area);
+  carga.then(()=>{
+    if(eu!==vez)return;area.textContent='';
+    const cont=el('div','cont');area.append(cont);
+    CATS.forEach(c=>{
+      let r=num?BASE[c.k].filter(x=>String(x.n)===frase):BASE[c.k].filter(x=>rx.every(y=>y.test(x.b)));
+      if(!num&&ts.length>1){const e=r.filter(x=>rf.test(x.b));r=e.concat(r.filter(x=>!e.includes(x)))}
+      const s=el('section','cat'),h=el('h3','',c.n+': '+(r.length===1?'1 trecho':r.length+' trechos'));s.append(h);
+      cont.append(botao('',c.n.replace('Concílio de ','').replace('Catecismo atual','Atual')+' ('+r.length+')',()=>h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})));
+      if(!r.length)s.append(el('p','','Nenhum trecho com '+(ts.length>1?'essas palavras juntas.':num?'esse número.':'essa palavra.')));
+      let ate=0;const mais=botao('botao-seta mais','',()=>poe());
+      function poe(){
+        r.slice(ate,ate+8).forEach(x=>{
+          const d=el('details','res'),m=el('summary');m.append(el('b','',c.s+x.n+(x.p?' '+x.p:'')),el('br'),trecho(x.x,rx));
+          const v=el('div');d.append(m,v);d.ontoggle=()=>{if(d.open&&!v.firstChild)v.append(paragrafo(c,x))};s.insertBefore(d,mais)});
+        ate+=8;mais.hidden=ate>=r.length;mais.textContent='Mostrar mais ('+Math.min(ate,r.length)+' de '+r.length+')'}
+      s.append(mais);poe();area.append(s)});
+    if(!tt.length&&!num)area.append(el('p','aviso','A busca encontra a palavra exata ou o seu começo. Se vier pouca coisa, tenta outra palavra com o mesmo sentido.'));
+  }).catch(()=>{if(eu===vez){area.textContent='';area.append(falha())}});
+  scrollTo(0,0);
+}
+function rota(){
+  vez++;let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}
+  if(h.startsWith('tema=')){const t=TEMAS.find(x=>x.t===h.slice(5));if(t)return tema(t)}
+  const q=$('busca').value.trim();q?busca(q):inicio();
+}
+addEventListener('hashchange',rota);
+addEventListener('scroll',()=>{if(!location.hash&&!$('busca').value)rol=scrollY},{passive:true});
+let espera;$('busca').addEventListener('input',()=>{clearTimeout(espera);espera=setTimeout(()=>{if(location.hash)history.replaceState(null,'',location.pathname);rota()},180)});
+function guarda(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function le(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function cor(t,g){document.body.dataset.tema=t;$('tema').textContent=t==='escuro'?'☀ Claro':'☾ Escuro';if(g)guarda('catecismo-tema',t)}
+$('tema').onclick=()=>cor(document.body.dataset.tema==='escuro'?'claro':'escuro',1);cor(le('catecismo-tema')||'claro');
+let esca=parseFloat(le('catecismo-escala'))||1;
+function letra(d){esca=Math.round(Math.min(2.2,Math.max(.8,esca+d))*100)/100;document.documentElement.style.fontSize=16*esca+'px';if(d)guarda('catecismo-escala',String(esca))}
+$('menos').onclick=()=>letra(-.15);$('mais').onclick=()=>letra(.15);letra(0);
+rota();
+</script>
+</body>
+</html>
