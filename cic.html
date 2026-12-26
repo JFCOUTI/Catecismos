@@ -63,19 +63,26 @@
   .simbolo { text-align:center; color:var(--marrom); margin:18px 0 0; }
   .simbolo svg { display:inline-block; }
   footer { text-align:center; font-size:.68rem; line-height:1.4; color:color-mix(in srgb,var(--texto) 72%,var(--fundo)); padding:0 16px 26px; }
+  .cx { position:relative; flex:1; min-width:180px; display:flex; }
+  .cx #busca { padding-right:46px; width:100%; min-height:44px; }
+  #busca::-webkit-search-cancel-button { display:none; }
+  #limpar { position:absolute; right:0; top:0; bottom:0; width:44px; border:0; background:none; color:var(--marrom); font-size:1.2rem; cursor:pointer; }
+  #volta { position:fixed; right:max(14px,env(safe-area-inset-right)); bottom:calc(14px + env(safe-area-inset-bottom)); z-index:3; margin:0; min-height:46px; padding:6px 18px; border-radius:24px; box-shadow:0 2px 10px rgba(0,0,0,.35); }
+  #limpar[hidden], #volta[hidden] { display:none; }
 </style>
 </head>
 <body data-tema="claro">
 
 <header class="topo">
   <a href="index.html" class="botao-seta" style="text-decoration:none;margin:0">← Menu principal</a>
-  <input id="busca" type="search" placeholder="Busque: decálogo, batismo, 1113..." autocomplete="off">
+  <span class="cx"><input id="busca" type="search" placeholder="Busque: decálogo, batismo, 1113..." autocomplete="off"><button type="button" id="limpar" aria-label="Apagar a busca" hidden>✕</button></span>
   <div class="ajuste">
     <button id="menos" class="botao-seta" type="button" aria-label="Diminuir o tamanho da letra">A&minus;</button>
     <button id="mais" class="botao-seta" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
   </div>
   <button id="tema" class="botao-seta" type="button">☾ Escuro</button>
 </header>
+<button type="button" class="botao-seta" id="volta" hidden>← Voltar</button>
 
 <div class="simbolo"><svg viewBox="0 0 100 120" width="64" height="77" role="img" aria-label="Cristograma: Chi-Rho com Alfa e Ômega"><g fill="none" stroke="currentColor" stroke-linecap="butt"><path d="M22 34 L78 92 M78 34 L22 92" stroke-width="9"/><path d="M50 8 L50 100" stroke-width="10"/><path d="M50 10 C 84 2 86 48 52 50 L48 50" stroke-width="9"/></g><text x="4" y="114" font-family="Times New Roman, serif" font-size="26" fill="currentColor">A</text><text x="74" y="114" font-family="Times New Roman, serif" font-size="26" fill="currentColor">&#937;</text></svg></div>
 <h1 class="titulo-site">Catecismo da Igreja Católica</h1>
@@ -155,6 +162,7 @@ function botaoVoltar(fn) {
 }
 
 function viewTemas() {
+  $("busca").value = "";
   mostrarLista();
   const lista = $("lista");
   lista.innerHTML = "";
@@ -184,7 +192,7 @@ function viewItens(itens, titulo_, voltar, limite = 60) {
   }
   itens.slice(0, limite).forEach(it => {
     const linha = el("div", "linha clicavel");
-    linha.onclick = () => abrir(it, () => viewItens(itens, titulo_, voltar, limite));
+    linha.onclick = () => { const y = window.scrollY; abrir(it, () => { viewItens(itens, titulo_, voltar, limite); window.scrollTo(0, y); botoes(); }); };
     linha.appendChild(el("span", "link", it.rotulo || `§ ${it.numero}`));
     linha.appendChild(document.createTextNode(" — " + (it.pergunta || resumo(it.resposta_oficial))));
     lista.appendChild(linha);
@@ -192,7 +200,7 @@ function viewItens(itens, titulo_, voltar, limite = 60) {
   if (itens.length > limite) {
     const b = el("button", "botao-seta mais", `Mostrar mais (${limite} de ${itens.length})`);
     b.type = "button";
-    b.onclick = () => viewItens(itens, titulo_, voltar, limite + 60);
+    b.onclick = () => { const y = window.scrollY; viewItens(itens, titulo_, voltar, limite + 60); window.scrollTo(0, y); };
     lista.appendChild(b);
   }
 }
@@ -232,6 +240,22 @@ $("busca").addEventListener("input", e => {
   if (!termo) return viewTemas();
   mostrarBusca(termo);
 });
+
+// ✕ apaga a busca; "← Voltar" volta um passo de cada vez, até o início
+function passoAtras() {
+  return $("detalhe").hidden ? $("lista").querySelector("button.botao-seta:not(.mais)") : $("voltar");
+}
+function botoes() {
+  const b = passoAtras();
+  $("limpar").hidden = !$("busca").value;
+  $("volta").hidden = !b && window.scrollY < 700;
+  $("volta").textContent = b ? "← Voltar" : "← Voltar ao início";
+}
+$("volta").onclick = () => { const b = passoAtras(); if (b) b.click(); else window.scrollTo(0, 0); botoes(); };
+$("limpar").onclick = () => { viewTemas(); $("busca").focus(); botoes(); };
+document.addEventListener("click", botoes);
+$("busca").addEventListener("input", botoes);
+window.addEventListener("scroll", botoes, { passive: true });
 
 let temaInicial = "claro";
 try { temaInicial = localStorage.getItem("catecismo-tema") || "claro"; } catch (e) { /* ignora */ }

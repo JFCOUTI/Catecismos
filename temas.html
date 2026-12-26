@@ -93,18 +93,25 @@
   .cat h3{color:var(--marrom);border-bottom:1px solid var(--linha);padding-bottom:4px;margin:24px 0 8px;scroll-margin-top:130px}
   button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--marrom);outline-offset:2px}
   @media(min-width:720px){.tres{grid-template-columns:repeat(3,1fr)}main{max-width:900px}}
+  .cx { position:relative; flex:1; min-width:180px; display:flex; }
+  .cx #busca { padding-right:46px; width:100%; min-height:44px; }
+  #busca::-webkit-search-cancel-button { display:none; }
+  #limpar { position:absolute; right:0; top:0; bottom:0; width:44px; border:0; background:none; color:var(--marrom); font-size:1.2rem; cursor:pointer; }
+  #volta { position:fixed; right:max(14px,env(safe-area-inset-right)); bottom:calc(14px + env(safe-area-inset-bottom)); z-index:3; margin:0; min-height:46px; padding:6px 18px; border-radius:24px; box-shadow:0 2px 10px rgba(0,0,0,.35); }
+  #limpar[hidden], #volta[hidden] { display:none; }
 </style>
 </head>
 <body data-tema="claro">
 <header class="topo">
   <a href="index.html" class="botao-seta" style="text-decoration:none;margin:0">← Menu principal</a>
-  <input id="busca" type="search" placeholder="Busque nos três: usura, guerra..." aria-label="Buscar nos três catecismos" autocomplete="off">
+  <span class="cx"><input id="busca" type="search" placeholder="Busque nos três: usura, guerra..." aria-label="Buscar nos três catecismos" autocomplete="off"><button type="button" id="limpar" aria-label="Apagar a busca" hidden>✕</button></span>
   <div class="ajuste">
     <button id="menos" class="botao-seta" type="button" aria-label="Diminuir o tamanho da letra">A&minus;</button>
     <button id="mais" class="botao-seta" type="button" aria-label="Aumentar o tamanho da letra">A+</button>
   </div>
   <button id="tema" class="botao-seta" type="button">☾ Escuro</button>
 </header>
+<button type="button" class="botao-seta" id="volta" hidden>← Voltar</button>
 <main id="tela" aria-live="polite"></main>
 <footer>Uso pessoal. As comparações são resumos de estudo, sem aprovação da Igreja. Vale o texto de cada catecismo, e o ensino atual é o do Catecismo da Igreja Católica. Trento e São Pio X em traduções não oficiais.</footer>
 <script>
@@ -129,17 +136,19 @@ function falha(){return el('p','aviso','Não consegui abrir os textos dos cateci
 function item(t){
   const b=botao('item',undefined,()=>vai(t));b.append(el('span','',t.t),el('span','selo'+(t.s==='Mudança'?' m':''),t.s));return b}
 function vai(t){location.hash='tema='+encodeURIComponent(t.t)}
-let rol=0;
+let rol=0,vista='';
 function inicio(){
+  vista='inicio';const rol0=rol;
   limpa();tela.append(el('h2','','Temas nos três catecismos'),el('p','sub','Escolhe um tema ou busca uma palavra nos três ao mesmo tempo.'));
   let g='';TEMAS.forEach(t=>{if(t.g!==g){g=t.g;tela.append(el('h3','grupo',g))}tela.append(item(t))});
-  scrollTo(0,rol);
+  scrollTo(0,rol0);
 }
 function paragrafo(c,x){
   const d=el('p','par');d.append(el('b','',c.s+x.n+(x.p?' '+x.p:'')),document.createTextNode(x.x.replace(/^## /gm,'')));return d}
 function tema(t){
+  vista='tema';
   limpa();
-  tela.append(botao('botao-seta','◄ Todos os temas',()=>{location.hash=''}),el('h2','',t.t));
+  tela.append(botao('botao-seta',$('busca').value.trim()?'◄ Voltar à busca':'◄ Todos os temas',()=>{location.hash=''}),el('h2','',t.t));
   const p=el('p','centro');p.append(el('span','selo'+(t.s==='Mudança'?' m':''),t.s),document.createTextNode(' '+SELO[t.s]));tela.append(p);
   const g=el('div','tres');
   CATS.forEach((c,i)=>{const b=el('section','bloco'+(i===2?' atual':''));b.append(el('h3','',c.n+' ('+c.d+')'),el('p','',t.c[i][0]));
@@ -168,10 +177,10 @@ function busca(q){
   const eu=++vez,frase=norm(q).replace(/[^a-z0-9]+/g,' ').trim(),ts=frase.split(/\s+/).filter(x=>x&&!VAZIAS.has(x));
   if(!ts.length)return inicio();
   const rx=ts.map(t=>new RegExp('(^|[^a-z0-9])'+esc(t))),rf=new RegExp('(^|[^a-z0-9])'+esc(frase));
-  limpa();
+  vista='busca';limpa();
   const num=/^\d+$/.test(frase);
   const tt=num?[]:TEMAS.filter(t=>{const a=norm(t.t+' '+t.p);return rx.every(r=>r.test(a))});
-  tela.append(el('h2','','Busca: '+q));
+  tela.append(botao('botao-seta','◄ Voltar',apaga),el('h2','','Busca: '+q));
   if(tt.length){tela.append(el('h3','grupo','Comparação pronta'));tt.forEach(t=>tela.append(item(t)))}
   const area=el('div');area.append(el('p','sub','Buscando nos três catecismos...'));tela.append(area);
   carga.then(()=>{
@@ -191,6 +200,7 @@ function busca(q){
         ate+=8;mais.hidden=ate>=r.length;mais.textContent='Mostrar mais ('+Math.min(ate,r.length)+' de '+r.length+')'}
       s.append(mais);poe();area.append(s)});
     if(!tt.length&&!num)area.append(el('p','aviso','A busca encontra a palavra exata ou o seu começo. Se vier pouca coisa, tenta outra palavra com o mesmo sentido.'));
+    if(rb.volta&&rb.q===q)scrollTo(0,rb.y);rb.volta=false;
   }).catch(()=>{if(eu===vez){area.textContent='';area.append(falha())}});
   scrollTo(0,0);
 }
@@ -199,8 +209,14 @@ function rota(){
   if(h.startsWith('tema=')){const t=TEMAS.find(x=>x.t===h.slice(5));if(t)return tema(t)}
   const q=$('busca').value.trim();q?busca(q):inicio();
 }
-addEventListener('hashchange',rota);
-addEventListener('scroll',()=>{if(!location.hash&&!$('busca').value)rol=scrollY},{passive:true});
+// ✕ apaga a busca; "← Voltar" volta um passo de cada vez, até o início
+const rb={q:'',y:0,volta:false};
+function apaga(){clearTimeout(espera);$('busca').value='';if(location.hash)history.replaceState(null,'',location.pathname);rota();botoes()}
+function botoes(){const b=location.hash||$('busca').value.trim();$('limpar').hidden=!$('busca').value;$('volta').hidden=!b&&scrollY<700;$('volta').textContent=b?'← Voltar':'← Voltar ao início'}
+$('volta').onclick=()=>{if(location.hash)location.hash='';else if($('busca').value.trim())apaga();else scrollTo(0,0)};
+$('limpar').onclick=()=>{apaga();$('busca').focus()};$('busca').addEventListener('input',botoes);
+addEventListener('hashchange',()=>{rb.volta=!location.hash;rota();botoes()});
+addEventListener('scroll',()=>{const q=$('busca').value.trim();if(vista==='inicio')rol=scrollY;if(vista==='busca'&&q&&!rb.volta){rb.q=q;rb.y=scrollY}botoes()},{passive:true});
 let espera;$('busca').addEventListener('input',()=>{clearTimeout(espera);espera=setTimeout(()=>{if(location.hash)history.replaceState(null,'',location.pathname);rota()},180)});
 function guarda(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function le(k){try{return localStorage.getItem(k)}catch(e){return null}}
